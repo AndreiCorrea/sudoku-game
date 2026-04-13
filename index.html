@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="./sudoku.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Sudoku</h1>
+      <p class="sub">Plain HTML + JavaScript — no 3D, no extra installs.</p>
+    </header>
+
+    <div class="toolbar">
+      <label class="diff">
+        Difficulty
+        <select id="difficulty" aria-label="Difficulty">
+          <option value="easy">Easy (~40 clues)</option>
+          <option value="medium" selected>Medium (~32 clues)</option>
+          <option value="hard">Hard (~26 clues)</option>
+        </select>
+      </label>
+      <button type="button" id="newGame" class="btn primary">New game</button>
+      <button type="button" id="checkBtn" class="btn">Check</button>
+      <button type="button" id="solveBtn" class="btn subtle">Reveal (cheat)</button>
+      <button type="button" id="tipBtn" class="btn subtle" title="Reveal the correct number for the selected cell (3 uses max).">
+        Tip (3)
+      </button>
+    </div>
+
+    <div class="lives" aria-label="Lives">
+      <span class="heart" data-heart="0" aria-hidden="true">&hearts;</span>
+      <span class="heart" data-heart="1" aria-hidden="true">&hearts;</span>
+      <span class="heart" data-heart="2" aria-hidden="true">&hearts;</span>
+    </div>
+
+    <p id="status" class="status" role="status"></p>
+
+    <div class="board-wrap">
+      <div id="grid" class="grid" aria-label="Sudoku grid"></div>
+    </div>
+
+    <p class="hint">Click a cell, then type <kbd>1</kbd>–<kbd>9</kbd> or <kbd>Backspace</kbd> to clear. Fixed cells cannot be edited.</p>
+
+    <div id="winOverlay" class="overlay hidden" aria-hidden="true">
+      <div class="modal">
+        <h2>You win!</h2>
+        <p id="winMessage">Perfect — that is the correct solution.</p>
+        <button type="button" id="winNewGameBtn" class="btn primary">New game</button>
+      </div>
+    </div>
+
+    <div id="loseOverlay" class="overlay hidden" aria-hidden="true">
+      <div class="modal">
+        <h2>Game over</h2>
+        <p id="loseMessage">You lost all hearts. Try again!</p>
+        <button type="button" id="loseNewGameBtn" class="btn primary">New game</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./sudoku.js"></script>
+</body>
+</html>
